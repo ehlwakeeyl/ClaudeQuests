@@ -1,0 +1,8 @@
+[
+  { "id": "children", "lead": "Imagine…", "emphasis": "every child learning, close to home.", "mediaId": "children-learning-outdoors" },
+  { "id": "farmers", "lead": "Imagine…", "emphasis": "farmers keeping what they harvest.", "mediaId": "agriculture-irrigation-field" },
+  { "id": "mothers", "lead": "Imagine…", "emphasis": "no mother far from a working clinic.", "mediaId": "hospital-mother-child" },
+  { "id": "business", "lead": "Imagine…", "emphasis": "businesses growing without leaving home.", "mediaId": "business-owner-workshop" },
+  { "id": "roads", "lead": "Imagine…", "emphasis": "a road that carries hope, not just harvest.", "mediaId": "roads-winding-village" },
+  { "id": "together", "lead": "Imagine…", "emphasis": "a community that writes its own next chapter.", "mediaId": "gathering-celebration-dance" }
+]

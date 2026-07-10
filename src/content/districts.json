@@ -1,0 +1,52 @@
+[
+  {
+    "id": "riverside",
+    "name": "Riverside",
+    "x": 28,
+    "y": 62,
+    "population": "142,000 residents",
+    "headline": "Where the water meets the work",
+    "detail": "Fishing families and market traders anchor Riverside's economy. Priority: an all-season bridge and a covered market hall.",
+    "mediaId": "market-textiles"
+  },
+  {
+    "id": "highlands",
+    "name": "The Highlands",
+    "x": 62,
+    "y": 24,
+    "population": "88,500 residents",
+    "headline": "Farmers of the terraced slopes",
+    "detail": "Cool-season crops and coffee smallholders shape life here. Priority: irrigation access and a farm-to-market road.",
+    "mediaId": "mountains-highland-mist"
+  },
+  {
+    "id": "old-town",
+    "name": "Old Town",
+    "x": 47,
+    "y": 45,
+    "population": "205,300 residents",
+    "headline": "The historic heart",
+    "detail": "Home to the oldest mosque and the central market square. Priority: restoring the clinic and expanding night lighting.",
+    "mediaId": "mosque-golden-hour"
+  },
+  {
+    "id": "greenbelt",
+    "name": "Greenbelt",
+    "x": 33,
+    "y": 30,
+    "population": "97,100 residents",
+    "headline": "Fields that feed the region",
+    "detail": "The breadbasket of the district, powered by smallholder agriculture. Priority: cold storage and irrigation cooperatives.",
+    "mediaId": "agriculture-irrigation-field"
+  },
+  {
+    "id": "east-quarter",
+    "name": "East Quarter",
+    "x": 74,
+    "y": 58,
+    "population": "121,900 residents",
+    "headline": "A young, entrepreneurial pulse",
+    "detail": "Fastest-growing youth population and a rising tech and trade hub. Priority: vocational training and small-business credit.",
+    "mediaId": "youth-tech-hub"
+  }
+]

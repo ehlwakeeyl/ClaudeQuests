@@ -1,0 +1,34 @@
+[
+  {
+    "id": "amina",
+    "name": "Amina Yusuf",
+    "role": "Tailor & cooperative founder",
+    "quote": "Nobody built this for us. We built it, and they finally listened.",
+    "body": "Amina turned a single sewing machine into a cooperative of eleven women. What she asked for wasn't money — it was a market stall with a roof, so the rain wouldn't ruin a month of work in one afternoon.",
+    "mediaId": "women-entrepreneur-tailor"
+  },
+  {
+    "id": "danladi",
+    "name": "Danladi Musa",
+    "role": "Farmer, Greenbelt",
+    "quote": "The road used to eat half our harvest before it reached the market.",
+    "body": "Danladi lost a third of every yield to spoilage on a road that turned to mud each rainy season. He walked four kilometers to the first listening session just to say one sentence about that road.",
+    "mediaId": "portrait-farmer-maize"
+  },
+  {
+    "id": "hassana",
+    "name": "Hassana Bello",
+    "role": "Community health volunteer",
+    "quote": "We don't need a hero. We need a partner who shows up twice.",
+    "body": "Hassana has walked the same six villages for nine years, tracking immunizations by hand. Her one request was simple: a working refrigerator, so vaccines wouldn't spoil before they reached a child's arm.",
+    "mediaId": "healthcare-worker-portrait"
+  },
+  {
+    "id": "ibrahim",
+    "name": "Ibrahim Sani",
+    "role": "Recent graduate",
+    "quote": "I don't want to leave home to build a future. I want to build it here.",
+    "body": "Ibrahim is the first in his family to finish university. Instead of leaving for the city, he's teaching coding to fifteen teenagers in a borrowed classroom on Saturdays.",
+    "mediaId": "portrait-young-graduate"
+  }
+]
