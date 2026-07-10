@@ -1,0 +1,44 @@
+[
+  {
+    "id": "roots",
+    "year": "1991",
+    "title": "Born of this soil",
+    "body": "Born in a farming family where the harvest decided whether the year was good or hard. The first lessons were about patience, and about neighbors who show up before you ask.",
+    "mediaId": "portrait-elder-storyteller"
+  },
+  {
+    "id": "classroom",
+    "year": "2004",
+    "title": "A borrowed desk",
+    "body": "Walked two hours to a classroom shared by three grades, and learned that a single teacher's belief can change the direction of a child's life.",
+    "mediaId": "school-classroom-joy"
+  },
+  {
+    "id": "market-years",
+    "year": "2011",
+    "title": "Learning the market",
+    "body": "Years spent among traders and market women, learning that an economy is not a chart — it is thousands of small, brave decisions made every morning.",
+    "mediaId": "market-vegetable-seller"
+  },
+  {
+    "id": "listening-tour",
+    "year": "2018",
+    "title": "The first listening tour",
+    "body": "Not a campaign — a promise. Months spent sitting on porches and under trees, taking notes, asking what people needed instead of telling them what they'd get.",
+    "mediaId": "leader-listening-porch"
+  },
+  {
+    "id": "building-together",
+    "year": "2022",
+    "title": "Building together",
+    "body": "Roads, clinics, and classrooms built not for the community, but with it — volunteers, tradespeople, and neighbors turning plans into brick and shade.",
+    "mediaId": "volunteers-community-build"
+  },
+  {
+    "id": "today",
+    "year": "2026",
+    "title": "Today, still walking",
+    "body": "The journey continues on the same dirt roads, past the same doors, carrying the same conviction: that the people who live a problem are the ones who solve it best.",
+    "mediaId": "leader-walking-path"
+  }
+]

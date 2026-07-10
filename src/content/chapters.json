@@ -1,0 +1,9 @@
+[
+  { "id": "land", "number": "01", "title": "The Land", "kicker": "Where every story begins" },
+  { "id": "people", "number": "02", "title": "The People", "kicker": "The true protagonists" },
+  { "id": "journey", "number": "03", "title": "The Journey", "kicker": "A path walked together" },
+  { "id": "listening", "number": "04", "title": "Listening", "kicker": "Before speaking, hear" },
+  { "id": "service", "number": "05", "title": "Service", "kicker": "What we build with our hands" },
+  { "id": "hope", "number": "06", "title": "Hope", "kicker": "What we dare to imagine" },
+  { "id": "tomorrow", "number": "07", "title": "Tomorrow", "kicker": "The next chapter" }
+]

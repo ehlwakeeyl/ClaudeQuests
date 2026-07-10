@@ -1,0 +1,32 @@
+[
+  {
+    "id": "education",
+    "title": "Education",
+    "body": "Classrooms within walking distance, teachers who are paid on time, and books that arrive before the term starts.",
+    "mediaId": "school-classroom-joy"
+  },
+  {
+    "id": "health",
+    "title": "Health",
+    "body": "Clinics stocked and staffed, mobile care for the villages furthest from town, and a cold chain that never breaks.",
+    "mediaId": "hospital-mother-child"
+  },
+  {
+    "id": "economy",
+    "title": "Agriculture & Economy",
+    "body": "Irrigation that outlasts the dry season, storage that stops the harvest from rotting, and credit that reaches a market stall, not just a bank branch.",
+    "mediaId": "agriculture-irrigation-field"
+  },
+  {
+    "id": "infrastructure",
+    "title": "Infrastructure",
+    "body": "Roads that survive the rains, light in the market after dark, and clean water that doesn't require a two-hour walk.",
+    "mediaId": "roads-construction"
+  },
+  {
+    "id": "youth",
+    "title": "Youth & Innovation",
+    "body": "Skills training that leads to a real wage, and a reason for the next generation to build their future here, not somewhere else.",
+    "mediaId": "youth-tech-hub"
+  }
+]

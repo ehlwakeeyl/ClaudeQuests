@@ -1,0 +1,266 @@
+[
+  {
+    "id": "drone-dawn-landscape",
+    "category": "drone",
+    "alt": "Aerial drone view of rolling farmland and villages at dawn",
+    "prompt": "Cinematic aerial drone photograph of rolling farmland, scattered villages and a winding river at first light, mist clinging to the valleys, golden sunrise breaking over distant hills, DJI Inspire 3, wide dynamic range, National Geographic documentary style, warm natural color grade.",
+    "aspect": "21/9",
+    "tone": "dawn"
+  },
+  {
+    "id": "drone-community-overhead",
+    "category": "drone",
+    "alt": "Aerial view of a community gathered in a village square",
+    "prompt": "Top-down drone photograph of a community gathered in a dusty village square at golden hour, long shadows, colorful fabrics, circular composition, documentary aerial photography, warm tones.",
+    "aspect": "1/1",
+    "tone": "earth"
+  },
+  {
+    "id": "portrait-farmer-maize",
+    "category": "agriculture",
+    "alt": "A smiling farmer harvesting maize during golden hour",
+    "prompt": "A cinematic documentary photograph of a smiling farmer harvesting maize in Taraba State during golden hour, shallow depth of field, Sony A7R V, 85mm lens, National Geographic style, warm natural colors.",
+    "aspect": "4/5",
+    "tone": "earth"
+  },
+  {
+    "id": "portrait-elder-storyteller",
+    "category": "portrait",
+    "alt": "A weathered elder sharing a story beneath a shade tree",
+    "prompt": "Intimate documentary portrait of a weathered village elder sitting beneath a large shade tree, mid-sentence, hands gesturing as he tells a story, soft late-afternoon light, Kodak Portra 400 film look, 85mm f/1.4.",
+    "aspect": "4/5",
+    "tone": "earth"
+  },
+  {
+    "id": "market-textiles",
+    "category": "market",
+    "alt": "A bustling open-air market with textile vendors",
+    "prompt": "Vibrant documentary photograph of a bustling open-air market, vendors arranging colorful textiles and produce, dappled midday light through fabric awnings, candid motion blur of shoppers, Fujifilm street-photography color science.",
+    "aspect": "3/2",
+    "tone": "sand"
+  },
+  {
+    "id": "market-vegetable-seller",
+    "category": "market",
+    "alt": "A vegetable seller arranging fresh produce at her stall",
+    "prompt": "Documentary portrait of a market woman arranging fresh tomatoes and peppers on a wooden stall, warm morning light, genuine smile, shallow depth of field, 50mm lens, editorial color grade.",
+    "aspect": "4/5",
+    "tone": "sand"
+  },
+  {
+    "id": "school-classroom-joy",
+    "category": "school",
+    "alt": "Children raising their hands eagerly in a sunlit classroom",
+    "prompt": "Documentary photograph of a joyful primary school classroom, children raising hands eagerly to answer, sunlight streaming through open windows, chalkboard in soft focus background, warm editorial tone, 35mm lens.",
+    "aspect": "3/2",
+    "tone": "dawn"
+  },
+  {
+    "id": "children-learning-outdoors",
+    "category": "children-learning",
+    "alt": "Children reading together under a tree outside a schoolhouse",
+    "prompt": "Candid documentary photograph of children sitting cross-legged under a large tree reading books together outside a rural schoolhouse, gentle backlight, dust motes visible, warm nostalgic color grade.",
+    "aspect": "4/5",
+    "tone": "earth"
+  },
+  {
+    "id": "hospital-mother-child",
+    "category": "hospital",
+    "alt": "A nurse gently checking on a mother and newborn",
+    "prompt": "Tender documentary photograph inside a rural clinic, a nurse gently checking on a mother holding her newborn, soft window light, clean muted colors, photojournalistic style, Leica M11 look.",
+    "aspect": "4/5",
+    "tone": "forest"
+  },
+  {
+    "id": "healthcare-worker-portrait",
+    "category": "healthcare",
+    "alt": "A community healthcare worker preparing vaccines at a mobile clinic",
+    "prompt": "Documentary portrait of a community healthcare worker in a simple uniform preparing vaccine doses at an outdoor mobile clinic table, focused expression, soft overcast light, clinical but warm color palette.",
+    "aspect": "4/5",
+    "tone": "forest"
+  },
+  {
+    "id": "women-entrepreneur-tailor",
+    "category": "women-entrepreneurs",
+    "alt": "A woman entrepreneur working at her tailoring shop",
+    "prompt": "Documentary photograph of a confident woman entrepreneur working a sewing machine in her small tailoring shop, colorful fabric bolts on shelves behind her, warm afternoon light through a doorway, editorial portrait style.",
+    "aspect": "4/5",
+    "tone": "sand"
+  },
+  {
+    "id": "women-entrepreneur-cooperative",
+    "category": "women-entrepreneurs",
+    "alt": "A group of women running a shea butter cooperative",
+    "prompt": "Documentary photograph of a women's cooperative processing shea butter together outdoors, hands in motion, laughter, golden afternoon light, National Geographic documentary color grade.",
+    "aspect": "3/2",
+    "tone": "earth"
+  },
+  {
+    "id": "youth-football",
+    "category": "youth",
+    "alt": "Young people playing football on a dusty community pitch at sunset",
+    "prompt": "Dynamic documentary photograph of young people playing football on a dusty community pitch at sunset, silhouettes and motion blur, warm backlight, dust kicked up catching the light, 70-200mm compression.",
+    "aspect": "3/2",
+    "tone": "dusk"
+  },
+  {
+    "id": "youth-tech-hub",
+    "category": "youth",
+    "alt": "Young entrepreneurs collaborating at a community tech hub",
+    "prompt": "Documentary photograph of young entrepreneurs collaborating around laptops in a modest community tech hub, natural window light, focused and energetic mood, muted modern color palette.",
+    "aspect": "3/2",
+    "tone": "forest"
+  },
+  {
+    "id": "roads-construction",
+    "category": "roads",
+    "alt": "Workers laying a new road through a rural community",
+    "prompt": "Wide documentary photograph of road construction workers laying fresh asphalt through a rural community at golden hour, heavy machinery silhouettes, dust and warm light, industrial-editorial style.",
+    "aspect": "21/9",
+    "tone": "dusk"
+  },
+  {
+    "id": "roads-winding-village",
+    "category": "roads",
+    "alt": "A winding dirt road leading toward a hillside village",
+    "prompt": "Wide landscape documentary photograph of a winding dirt road leading toward a hillside village, soft morning haze, warm earth tones, cinematic wide-angle composition, 24mm lens.",
+    "aspect": "21/9",
+    "tone": "earth"
+  },
+  {
+    "id": "mosque-golden-hour",
+    "category": "mosque",
+    "alt": "A community mosque bathed in golden hour light",
+    "prompt": "Architectural documentary photograph of a community mosque with a modest minaret, bathed in golden hour light, worshippers gathering outside, warm dust haze, respectful documentary framing.",
+    "aspect": "3/2",
+    "tone": "dawn"
+  },
+  {
+    "id": "architecture-traditional-compound",
+    "category": "architecture",
+    "alt": "Traditional mudbrick compound with geometric patterns",
+    "prompt": "Documentary architectural photograph of a traditional mudbrick compound with hand-carved geometric patterns, warm ochre tones, soft late-afternoon side light, fine texture detail, medium format look.",
+    "aspect": "4/5",
+    "tone": "earth"
+  },
+  {
+    "id": "nature-savanna-baobab",
+    "category": "nature",
+    "alt": "A lone baobab tree standing in golden savanna grass",
+    "prompt": "Cinematic landscape photograph of a lone baobab tree standing in golden savanna grass, dramatic sky, warm rim light, wide-angle composition, fine-art documentary nature photography.",
+    "aspect": "21/9",
+    "tone": "sand"
+  },
+  {
+    "id": "mountains-highland-mist",
+    "category": "mountains",
+    "alt": "Misty highland mountains at sunrise",
+    "prompt": "Wide cinematic landscape photograph of misty highland mountains at sunrise, layered ridgelines fading into blue haze, warm light breaking through cloud, epic scale, National Geographic style.",
+    "aspect": "21/9",
+    "tone": "dawn"
+  },
+  {
+    "id": "rain-first-storm",
+    "category": "rain",
+    "alt": "The first rains of the season falling over green fields",
+    "prompt": "Documentary photograph of the first rains of the season falling over vivid green fields, a farmer looking up at the sky with relief, moody storm light, saturated greens, cinematic atmosphere.",
+    "aspect": "3/2",
+    "tone": "forest"
+  },
+  {
+    "id": "sunrise-open-field",
+    "category": "sunrise",
+    "alt": "Sunrise breaking over an open field with long grass",
+    "prompt": "Wide cinematic photograph of sunrise breaking over an open field of long grass, sunburst on the horizon, soft lens flare, warm gradient sky, ultra wide-angle, aspirational and hopeful mood.",
+    "aspect": "21/9",
+    "tone": "dawn"
+  },
+  {
+    "id": "gathering-town-hall",
+    "category": "gathering",
+    "alt": "Community members gathered for an open town hall meeting",
+    "prompt": "Documentary photograph of a large community gathering under a canopy for an open town hall meeting, attentive faces, warm evening light from string lamps, candid photojournalistic framing.",
+    "aspect": "3/2",
+    "tone": "dusk"
+  },
+  {
+    "id": "gathering-celebration-dance",
+    "category": "gathering",
+    "alt": "A joyful community celebration with traditional dance",
+    "prompt": "Vibrant documentary photograph of a joyful community celebration, dancers in traditional dress captured mid-motion, dust and warm stage light, festive energy, fast shutter freeze with motion trails.",
+    "aspect": "3/2",
+    "tone": "dusk"
+  },
+  {
+    "id": "business-owner-workshop",
+    "category": "business",
+    "alt": "A small business owner working in his carpentry workshop",
+    "prompt": "Documentary portrait of a small business owner working with hand tools in his carpentry workshop, wood shavings catching afternoon light through a window, focused expression, warm editorial tone.",
+    "aspect": "4/5",
+    "tone": "earth"
+  },
+  {
+    "id": "volunteers-community-build",
+    "category": "volunteers",
+    "alt": "Volunteers working together to build a community well",
+    "prompt": "Documentary photograph of volunteers of mixed ages working together to build a community well, hands passing tools and buckets, teamwork and sweat, warm midday light, candid photojournalism.",
+    "aspect": "3/2",
+    "tone": "sand"
+  },
+  {
+    "id": "leader-listening-porch",
+    "category": "leader",
+    "alt": "The candidate sitting and listening closely to a village elder",
+    "prompt": "Documentary photograph of a community leader sitting on a modest porch, leaning in and listening closely to a village elder speaking, genuine attentive expression, soft late-afternoon light, quiet intimate framing, no eye contact with camera.",
+    "aspect": "4/5",
+    "tone": "earth"
+  },
+  {
+    "id": "leader-walking-path",
+    "category": "leader",
+    "alt": "The candidate walking a dirt path through the community at dawn",
+    "prompt": "Wide cinematic documentary photograph of a figure walking away from camera along a dirt path through a waking village at sunrise, long shadow, warm backlight, silhouette emphasis rather than portrait, hopeful cinematic composition.",
+    "aspect": "21/9",
+    "tone": "dawn"
+  },
+  {
+    "id": "leader-among-crowd",
+    "category": "leader",
+    "alt": "The candidate standing among a crowd of community members, one voice among many",
+    "prompt": "Documentary wide shot of a community leader standing shoulder to shoulder within a crowd of neighbors at a gathering, not elevated or centered, blending into the group, warm dusk light, egalitarian framing.",
+    "aspect": "3/2",
+    "tone": "dusk"
+  },
+  {
+    "id": "night-stars-village",
+    "category": "nature",
+    "alt": "A star-filled night sky over a quiet sleeping village",
+    "prompt": "Long-exposure astrophotograph of a star-filled night sky over a quiet sleeping village, warm lantern light glowing from a few windows, Milky Way visible, deep navy tones, serene and vast.",
+    "aspect": "21/9",
+    "tone": "night"
+  },
+  {
+    "id": "portrait-young-graduate",
+    "category": "portrait",
+    "alt": "A young graduate proudly holding her certificate",
+    "prompt": "Documentary portrait of a young woman proudly holding her graduation certificate outside a community college, genuine joyful smile, warm golden light, shallow depth of field, editorial color grade.",
+    "aspect": "4/5",
+    "tone": "dawn"
+  },
+  {
+    "id": "agriculture-irrigation-field",
+    "category": "agriculture",
+    "alt": "A newly irrigated field with young crops in neat rows",
+    "prompt": "Wide documentary landscape photograph of a newly irrigated field with young crop rows catching morning light, irrigation channel glinting with water, hopeful and fresh color palette, drone-adjacent perspective.",
+    "aspect": "21/9",
+    "tone": "forest"
+  },
+  {
+    "id": "leader-portrait-final",
+    "category": "leader",
+    "alt": "A quiet cinematic portrait of the candidate at dusk, calm and resolute",
+    "prompt": "Cinematic documentary portrait of a community leader at dusk, calm and resolute expression, soft rim light from the fading sky, deep navy and gold color grade, minimal and dignified, editorial film still.",
+    "aspect": "4/5",
+    "tone": "night"
+  }
+]
