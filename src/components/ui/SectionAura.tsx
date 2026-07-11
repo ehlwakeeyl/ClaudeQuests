@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { SCROLL_SPRING } from "@/lib/motion";
 
 export type AuraTone = "gold" | "forest" | "earth" | "navy" | "sand";
 
@@ -25,8 +26,9 @@ export function SectionAura({ tone = "gold" }: { tone?: AuraTone }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [-140, 180]);
-  const x = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [-40, 40]);
+  const smoothProgress = useSpring(scrollYProgress, SCROLL_SPRING);
+  const y = useTransform(smoothProgress, [0, 1], prefersReducedMotion ? [0, 0] : [-140, 180]);
+  const x = useTransform(smoothProgress, [0, 1], prefersReducedMotion ? [0, 0] : [-40, 40]);
 
   return (
     <div ref={ref} aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">

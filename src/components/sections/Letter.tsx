@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import letter from "@/content/letter.json";
 import type { LetterContent } from "@/types/content";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { SPRING_CINEMATIC } from "@/lib/motion";
 
 const content = letter as LetterContent;
 
@@ -54,15 +55,15 @@ export function Letter() {
             {content.paragraphs.map((paragraph, index) => (
               <motion.p
                 key={paragraph}
-                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, filter: "blur(3px)" }}
+                initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
                 animate={
                   inView
-                    ? { opacity: 1, filter: "blur(0px)" }
+                    ? { opacity: 1, y: 0 }
                     : prefersReducedMotion
                       ? { opacity: 1 }
-                      : { opacity: 0, filter: "blur(3px)" }
+                      : { opacity: 0, y: 14 }
                 }
-                transition={{ duration: 1.4, delay: prefersReducedMotion ? 0 : paragraphDelay(index) }}
+                transition={{ ...SPRING_CINEMATIC, delay: prefersReducedMotion ? 0 : paragraphDelay(index) }}
                 className="font-script text-2xl leading-relaxed text-charcoal/85 md:text-[1.75rem]"
               >
                 {paragraph}
@@ -79,7 +80,10 @@ export function Letter() {
                   ? { opacity: 1 }
                   : { opacity: 0, y: 10 }
             }
-            transition={{ duration: 1.2, delay: prefersReducedMotion ? 0 : paragraphDelay(content.paragraphs.length) }}
+            transition={{
+              ...SPRING_CINEMATIC,
+              delay: prefersReducedMotion ? 0 : paragraphDelay(content.paragraphs.length),
+            }}
             className="relative mt-10"
           >
             <p className="font-script text-xl text-charcoal/70">{content.signOff}</p>

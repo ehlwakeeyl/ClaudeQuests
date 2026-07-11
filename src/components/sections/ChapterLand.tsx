@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform, type Variants } from "framer-motion";
 import { Section } from "@/components/layout/Section";
 import { ChapterHeading } from "@/components/ui/ChapterHeading";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
@@ -9,6 +9,9 @@ import { FadeInText } from "@/components/ui/AnimatedText";
 import { PopInGroup, PopInItem } from "@/components/ui/PopInGroup";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useSectionParallax } from "@/hooks/useSectionParallax";
+import { useCursor } from "@/components/layout/CursorContext";
+import { getMedia } from "@/lib/media";
+import { SCROLL_SPRING, SPRING_MICRO } from "@/lib/motion";
 
 /** Chapter 1 — the land itself: the mountains, the rain, the roads, before any person enters the frame. */
 export function ChapterLand() {
@@ -20,9 +23,10 @@ export function ChapterLand() {
     target: heroRef,
     offset: ["start end", "end start"],
   });
+  const heroProgress = useSpring(scrollYProgress, SCROLL_SPRING);
 
-  const heroY = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [-80, 120]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.08]);
+  const heroY = useTransform(heroProgress, [0, 1], prefersReducedMotion ? [0, 0] : [-80, 120]);
+  const heroScale = useTransform(heroProgress, [0, 0.5, 1], [1.1, 1, 1.08]);
 
   return (
     <Section
@@ -58,14 +62,15 @@ export function ChapterLand() {
           </div>
         </div>
 
+        {/* A gallery beat: left, bottom, right — instead of three tiles rising in unison. */}
         <PopInGroup className="mt-10 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-12 md:gap-8" stagger={0.16}>
-          <PopInItem className="md:col-span-4">
+          <PopInItem className="md:col-span-4" direction="left">
             <LandTile mediaId="rain-first-storm" rotate={-2} />
           </PopInItem>
-          <PopInItem className="md:col-span-5 md:-translate-y-8">
+          <PopInItem className="md:col-span-5 md:-mt-8" direction="bottom">
             <LandTile mediaId="roads-winding-village" rotate={1.5} />
           </PopInItem>
-          <PopInItem className="md:col-span-3">
+          <PopInItem className="md:col-span-3" direction="right">
             <LandTile mediaId="nature-savanna-baobab" rotate={-1} />
           </PopInItem>
         </PopInGroup>
@@ -82,19 +87,50 @@ export function ChapterLand() {
   );
 }
 
+const tileImageVariants: Variants = { rest: { scale: 1 }, hover: { scale: 1.06 } };
+const tileOverlayVariants: Variants = { rest: { opacity: 0 }, hover: { opacity: 0.55 } };
+const tileCaptionVariants: Variants = { rest: { opacity: 0, y: 12 }, hover: { opacity: 1, y: 0 } };
+
 function LandTile({ mediaId, rotate = 0 }: { mediaId: string; rotate?: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const { setCursor, resetCursor } = useCursor();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const smoothProgress = useSpring(scrollYProgress, SCROLL_SPRING);
   const rotation = useTransform(
-    scrollYProgress,
+    smoothProgress,
     [0, 1],
     prefersReducedMotion ? [0, 0] : [rotate * 3, -rotate * 3]
   );
+  const caption = getMedia(mediaId).alt;
 
   return (
-    <motion.div ref={ref} style={{ rotate: rotation }}>
-      <PlaceholderImage mediaId={mediaId} reveal="fade" rounded="rounded-sm" className="w-full" />
+    <motion.div
+      ref={ref}
+      style={{ rotate: rotation }}
+      initial="rest"
+      whileHover="hover"
+      variants={{ rest: {}, hover: {} }}
+      className="relative overflow-hidden rounded-sm"
+      onMouseEnter={() => setCursor("view")}
+      onMouseLeave={resetCursor}
+    >
+      <motion.div variants={tileImageVariants} transition={SPRING_MICRO}>
+        <PlaceholderImage mediaId={mediaId} reveal="fade" rounded="rounded-sm" className="w-full" />
+      </motion.div>
+      <motion.div
+        aria-hidden
+        variants={tileOverlayVariants}
+        transition={SPRING_MICRO}
+        className="absolute inset-0 bg-charcoal"
+      />
+      <motion.p
+        variants={tileCaptionVariants}
+        transition={SPRING_MICRO}
+        className="absolute inset-x-4 bottom-4 font-body text-xs uppercase tracking-widest text-soft"
+      >
+        {caption}
+      </motion.p>
     </motion.div>
   );
 }

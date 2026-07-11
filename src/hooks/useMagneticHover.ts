@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { useMotionValue, useSpring } from "framer-motion";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
+import { MICRO_SPRING_OPTIONS } from "@/lib/motion";
 
 /**
  * Gives an element a gentle "magnetic" pull toward the cursor.
@@ -14,8 +15,8 @@ export function useMagneticHover(strength = 0.35) {
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 200, damping: 18, mass: 0.4 });
-  const springY = useSpring(y, { stiffness: 200, damping: 18, mass: 0.4 });
+  const springX = useSpring(x, MICRO_SPRING_OPTIONS);
+  const springY = useSpring(y, MICRO_SPRING_OPTIONS);
 
   const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
     if (prefersReducedMotion || !ref.current) return;

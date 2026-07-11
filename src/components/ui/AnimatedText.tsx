@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion";
 import { ElementType } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { SPRING_CINEMATIC, REVEAL_Y, REVEAL_STAGGER } from "@/lib/motion";
 
 const motionTags = {
   h1: motion.h1,
@@ -20,11 +21,9 @@ interface AnimatedTextProps {
   text: string;
   as?: TagName;
   className?: string;
-  /** Split unit for the reveal animation. */
-  splitBy?: "word" | "char";
   /** Delay, in seconds, before the stagger begins. */
   delay?: number;
-  /** Seconds between each word/char reveal — slower reads as more deliberate. */
+  /** Seconds between each word's reveal — slower reads as more deliberate. */
   stagger?: number;
   once?: boolean;
 }
@@ -39,36 +38,31 @@ const container: Variants = {
   }),
 };
 
-const unitVariants: Variants = {
+const wordVariants: Variants = {
   hidden: { y: "115%", opacity: 0 },
-  visible: {
-    y: "0%",
-    opacity: 1,
-    transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] },
-  },
+  visible: { y: "0%", opacity: 1, transition: SPRING_CINEMATIC },
 };
 
 const fadeOnlyVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 1 } },
+  hidden: { opacity: 0, y: REVEAL_Y },
+  visible: { opacity: 1, y: 0, transition: SPRING_CINEMATIC },
 };
 
 /**
- * Letters or words breathe into view individually through a masked reveal,
- * used for headlines and quotes throughout the film's chapters.
+ * Headlines reveal word by word through a masked rise — never letter by letter, which reads
+ * as gimmicky and hurts legibility. Used for headlines and quotes throughout the film's chapters.
  */
 export function AnimatedText({
   text,
   as = "p",
   className,
-  splitBy = "word",
   delay = 0,
-  stagger = 0.06,
+  stagger = REVEAL_STAGGER,
   once = true,
 }: AnimatedTextProps) {
   const Component = motionTags[as];
   const prefersReducedMotion = usePrefersReducedMotion();
-  const units = splitBy === "char" ? Array.from(text) : text.split(" ");
+  const words = text.split(" ");
 
   if (prefersReducedMotion) {
     const Static = as as ElementType;
@@ -84,18 +78,15 @@ export function AnimatedText({
       variants={container}
       custom={{ delay, stagger }}
     >
-      {units.map((unit, index) => (
+      {words.map((word, index) => (
         <span
-          key={`${unit}-${index}`}
+          key={`${word}-${index}`}
           className="inline-block overflow-hidden"
           style={{ verticalAlign: "top" }}
         >
-          <motion.span
-            className="inline-block will-change-transform"
-            variants={splitBy === "char" ? unitVariants : unitVariants}
-          >
-            {unit === " " ? " " : unit}
-            {splitBy === "word" && index < units.length - 1 ? " " : ""}
+          <motion.span className="inline-block" variants={wordVariants}>
+            {word}
+            {index < words.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}
@@ -103,7 +94,7 @@ export function AnimatedText({
   );
 }
 
-/** Simple fade-in for quotes and body copy that shouldn't feel too theatrical. */
+/** A calm rise-and-fade for quotes and body copy that shouldn't feel too theatrical. */
 export function FadeInText({
   text,
   as = "p",

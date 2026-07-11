@@ -3,14 +3,15 @@
 import { motion, type Variants } from "framer-motion";
 import { type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { SPRING_CINEMATIC, REVEAL_Y } from "@/lib/motion";
 
 const variants: Variants = {
-  hidden: { opacity: 0, y: 36, scale: 0.92 },
+  hidden: { opacity: 0, y: REVEAL_Y, scale: 0.94 },
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { type: "spring", stiffness: 260, damping: 22, mass: 0.8, delay },
+    transition: { ...SPRING_CINEMATIC, delay },
   }),
 };
 

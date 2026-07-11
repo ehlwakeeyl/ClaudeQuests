@@ -21,14 +21,16 @@ export function SoundToggle() {
       aria-label={enabled ? "Mute ambient sound" : "Play ambient sound"}
       className="group relative flex h-11 w-11 items-center justify-center rounded-full border border-ivory/25 text-ivory transition-colors hover:border-golden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-golden"
     >
+      {/* Fixed-height bars scaled via `transform: scaleY()` (transform-origin: bottom) rather
+          than an animated `height`, so the toggle never forces layout. */}
       <span className="flex items-end gap-[3px]" aria-hidden>
         {[6, 12, 8].map((h, i) => (
           <span
             key={i}
-            className={`w-[2.5px] rounded-full bg-current transition-all duration-300 ${
+            className={`h-3 w-[2.5px] origin-bottom rounded-full bg-current transition-transform duration-300 ${
               enabled ? "animate-pulse" : ""
             }`}
-            style={{ height: enabled ? h : 4, transitionDelay: `${i * 80}ms` }}
+            style={{ transform: `scaleY(${(enabled ? h : 4) / 12})`, transitionDelay: `${i * 80}ms` }}
           />
         ))}
       </span>

@@ -35,7 +35,6 @@ export function ChapterHeading({
       <AnimatedText
         as="h2"
         text={title}
-        splitBy="word"
         stagger={0.08}
         className={`font-display text-fluid-h1 font-medium leading-[0.95] ${textColor}`}
       />

@@ -5,6 +5,7 @@ import clsx from "clsx";
 import { useId } from "react";
 import { getMedia, toneGradients } from "@/lib/media";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { SPRING_CINEMATIC, REVEAL_Y } from "@/lib/motion";
 
 type RevealStyle = "mask" | "scale" | "fade" | "none";
 
@@ -18,27 +19,21 @@ interface PlaceholderImageProps {
   rounded?: string;
 }
 
+// Transform and opacity only — no `filter` animation here. A blurred entrance looks nice but
+// filter isn't a compositor-only property like transform/opacity, so animating it risks janking
+// on lower-end devices, especially with several images revealing in the same viewport.
 const revealVariants: Record<RevealStyle, Variants> = {
   mask: {
     hidden: { clipPath: "inset(0 0 100% 0)", opacity: 0.4 },
-    visible: {
-      clipPath: "inset(0 0 0% 0)",
-      opacity: 1,
-      transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1] },
-    },
+    visible: { clipPath: "inset(0 0 0% 0)", opacity: 1, transition: SPRING_CINEMATIC },
   },
   scale: {
-    hidden: { scale: 1.18, filter: "blur(18px)", opacity: 0 },
-    visible: {
-      scale: 1,
-      filter: "blur(0px)",
-      opacity: 1,
-      transition: { duration: 1.6, ease: [0.16, 1, 0.3, 1] },
-    },
+    hidden: { scale: 1.08, opacity: 0, y: REVEAL_Y * 0.6 },
+    visible: { scale: 1, opacity: 1, y: 0, transition: SPRING_CINEMATIC },
   },
   fade: {
-    hidden: { opacity: 0, y: 24 },
-    visible: { opacity: 1, y: 0, transition: { duration: 1.1, ease: [0.22, 1, 0.36, 1] } },
+    hidden: { opacity: 0, y: REVEAL_Y },
+    visible: { opacity: 1, y: 0, transition: SPRING_CINEMATIC },
   },
   none: { hidden: {}, visible: {} },
 };

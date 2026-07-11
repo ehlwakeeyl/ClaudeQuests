@@ -7,9 +7,19 @@ import districts from "@/content/districts.json";
 import type { District } from "@/types/content";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { PopInGroup, popInItemVariants } from "@/components/ui/PopInGroup";
+import { CountUp } from "@/components/ui/CountUp";
 import { useCursor } from "@/components/layout/CursorContext";
+import { SPRING_MICRO } from "@/lib/motion";
 
 const districtList = districts as District[];
+
+/** Splits "142,000 residents" into a numeric target (142000) and the trailing label (" residents"). */
+function parsePopulation(text: string): { count: number; suffix: string } {
+  const match = text.match(/^([\d,]+)(.*)$/);
+  const digits = match?.[1];
+  if (!digits) return { count: 0, suffix: text };
+  return { count: Number(digits.replace(/,/g, "")), suffix: match?.[2] ?? "" };
+}
 
 /** An interactive constellation-style map: hover or focus a district to hear what it needs. */
 export function DistrictMap() {
@@ -64,13 +74,16 @@ export function DistrictMap() {
                     aria-pressed={isActive}
                     aria-label={`${district.name}: ${district.headline}`}
                   >
-                    <motion.span
-                      variants={popInItemVariants}
-                      className={clsx(
-                        "block rounded-full bg-golden transition-[width,height,box-shadow] duration-500",
-                        isActive ? "h-5 w-5 shadow-[0_0_28px_10px_rgba(224,138,46,0.55)]" : "h-3 w-3"
-                      )}
-                    />
+                    <motion.span variants={popInItemVariants} className="block h-5 w-5">
+                      {/* Active state toggles `scale`, never `width`/`height` — a transform stays
+                          off the layout/paint-heavy path a resize would take. */}
+                      <span
+                        className={clsx(
+                          "block h-full w-full rounded-full bg-golden transition-[transform,box-shadow] duration-500 ease-out",
+                          isActive ? "scale-100 shadow-[0_0_28px_10px_rgba(224,138,46,0.55)]" : "scale-[0.6]"
+                        )}
+                      />
+                    </motion.span>
                     <span
                       className={clsx(
                         "absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap font-body text-[0.65rem] uppercase tracking-widest text-ivory transition-opacity duration-300",
@@ -94,8 +107,8 @@ export function DistrictMap() {
               key={active.id}
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -24 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, x: -24, transition: { duration: 0.2 } }}
+              transition={SPRING_MICRO}
               className="flex h-full flex-col gap-5"
             >
               <PlaceholderImage
@@ -107,7 +120,8 @@ export function DistrictMap() {
               />
               <div>
                 <p className="font-body text-xs uppercase tracking-widest text-golden/80">
-                  {active.population}
+                  <CountUp value={parsePopulation(active.population).count} />
+                  {parsePopulation(active.population).suffix}
                 </p>
                 <h3 className="mt-1 font-display text-2xl text-ivory">{active.name}</h3>
                 <p className="mt-1 font-display text-lg italic text-ivory/80">{active.headline}</p>

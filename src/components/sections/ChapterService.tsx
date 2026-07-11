@@ -44,7 +44,6 @@ export function ChapterService() {
                 <AnimatedText
                   as="h3"
                   text={pillar.title}
-                  splitBy="word"
                   className="mt-3 font-display text-fluid-h2 font-medium leading-tight text-ivory"
                 />
                 <FadeInText
