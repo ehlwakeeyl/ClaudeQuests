@@ -6,12 +6,15 @@ import { Section } from "@/components/layout/Section";
 import { ChapterHeading } from "@/components/ui/ChapterHeading";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { FadeInText } from "@/components/ui/AnimatedText";
+import { PopInGroup, PopInItem } from "@/components/ui/PopInGroup";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useSectionParallax } from "@/hooks/useSectionParallax";
 
 /** Chapter 1 — the land itself: the mountains, the rain, the roads, before any person enters the frame. */
 export function ChapterLand() {
   const heroRef = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const heading = useSectionParallax<HTMLDivElement>();
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -22,9 +25,16 @@ export function ChapterLand() {
   const heroScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.1, 1, 1.08]);
 
   return (
-    <Section id="land" label="Chapter one: The Land" className="bg-forest-300 pb-32 pt-28 md:pb-48 md:pt-40">
+    <Section
+      id="land"
+      label="Chapter one: The Land"
+      aura="gold"
+      className="bg-forest-300 pb-32 pt-28 md:pb-48 md:pt-40"
+    >
       <div className="mx-auto max-w-7xl px-6 md:px-12">
-        <ChapterHeading number="01" kicker="Where every story begins" title="The Land" />
+        <motion.div ref={heading.ref} style={heading.style}>
+          <ChapterHeading number="01" kicker="Where every story begins" title="The Land" />
+        </motion.div>
 
         <div ref={heroRef} className="relative mt-16 h-[70vh] overflow-hidden rounded-sm md:h-[85vh]">
           <motion.div style={{ y: heroY, scale: heroScale }} className="absolute inset-0">
@@ -48,11 +58,17 @@ export function ChapterLand() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-12 md:gap-8">
-          <LandTile mediaId="rain-first-storm" className="md:col-span-4" rotate={-2} />
-          <LandTile mediaId="roads-winding-village" className="md:col-span-5 md:-translate-y-8" rotate={1.5} />
-          <LandTile mediaId="nature-savanna-baobab" className="md:col-span-3" rotate={-1} />
-        </div>
+        <PopInGroup className="mt-10 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-12 md:gap-8" stagger={0.16}>
+          <PopInItem className="md:col-span-4">
+            <LandTile mediaId="rain-first-storm" rotate={-2} />
+          </PopInItem>
+          <PopInItem className="md:col-span-5 md:-translate-y-8">
+            <LandTile mediaId="roads-winding-village" rotate={1.5} />
+          </PopInItem>
+          <PopInItem className="md:col-span-3">
+            <LandTile mediaId="nature-savanna-baobab" rotate={-1} />
+          </PopInItem>
+        </PopInGroup>
 
         <div className="mt-16 max-w-3xl md:mt-24">
           <FadeInText
@@ -66,15 +82,7 @@ export function ChapterLand() {
   );
 }
 
-function LandTile({
-  mediaId,
-  className,
-  rotate = 0,
-}: {
-  mediaId: string;
-  className?: string;
-  rotate?: number;
-}) {
+function LandTile({ mediaId, rotate = 0 }: { mediaId: string; rotate?: number }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -85,7 +93,7 @@ function LandTile({
   );
 
   return (
-    <motion.div ref={ref} style={{ rotate: rotation }} className={className}>
+    <motion.div ref={ref} style={{ rotate: rotation }}>
       <PlaceholderImage mediaId={mediaId} reveal="fade" rounded="rounded-sm" className="w-full" />
     </motion.div>
   );

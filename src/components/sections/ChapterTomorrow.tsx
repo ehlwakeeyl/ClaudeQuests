@@ -13,8 +13,14 @@ export function ChapterTomorrow() {
     <Section
       id="tomorrow"
       label="Chapter seven: Tomorrow"
+      aura="none"
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-navy-200 px-6 py-28 text-center md:py-40"
     >
+      {/* The letter's warm paper gives way to this chapter's night — a soft seam instead of a hard cut. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-sand-100/25 to-transparent md:h-56"
+      />
       <div aria-hidden className="absolute inset-0">
         <Starfield />
       </div>

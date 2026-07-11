@@ -6,6 +6,7 @@ import clsx from "clsx";
 import districts from "@/content/districts.json";
 import type { District } from "@/types/content";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
+import { PopInGroup, popInItemVariants } from "@/components/ui/PopInGroup";
 import { useCursor } from "@/components/layout/CursorContext";
 
 const districtList = districts as District[];
@@ -44,43 +45,46 @@ export function DistrictMap() {
           )}
         </svg>
 
-        <ul className="contents">
-          {districtList.map((district) => {
-            const isActive = district.id === activeId;
-            return (
-              <li key={district.id} className="contents">
-                <button
-                  type="button"
-                  className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-golden"
-                  style={{ left: `${district.x}%`, top: `${district.y}%` }}
-                  onMouseEnter={() => {
-                    setActiveId(district.id);
-                    setCursor("view", district.name);
-                  }}
-                  onFocus={() => setActiveId(district.id)}
-                  onMouseLeave={resetCursor}
-                  aria-pressed={isActive}
-                  aria-label={`${district.name}: ${district.headline}`}
-                >
-                  <span
-                    className={clsx(
-                      "block rounded-full bg-golden transition-all duration-500",
-                      isActive ? "h-5 w-5 shadow-[0_0_28px_10px_rgba(224,138,46,0.55)]" : "h-3 w-3"
-                    )}
-                  />
-                  <span
-                    className={clsx(
-                      "absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap font-body text-[0.65rem] uppercase tracking-widest text-ivory transition-opacity duration-300",
-                      isActive ? "opacity-100" : "opacity-0"
-                    )}
+        <PopInGroup stagger={0.09} amount={0.4}>
+          <ul className="contents">
+            {districtList.map((district) => {
+              const isActive = district.id === activeId;
+              return (
+                <li key={district.id} className="contents">
+                  <button
+                    type="button"
+                    className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-golden"
+                    style={{ left: `${district.x}%`, top: `${district.y}%` }}
+                    onMouseEnter={() => {
+                      setActiveId(district.id);
+                      setCursor("view", district.name);
+                    }}
+                    onFocus={() => setActiveId(district.id)}
+                    onMouseLeave={resetCursor}
+                    aria-pressed={isActive}
+                    aria-label={`${district.name}: ${district.headline}`}
                   >
-                    {district.name}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                    <motion.span
+                      variants={popInItemVariants}
+                      className={clsx(
+                        "block rounded-full bg-golden transition-[width,height,box-shadow] duration-500",
+                        isActive ? "h-5 w-5 shadow-[0_0_28px_10px_rgba(224,138,46,0.55)]" : "h-3 w-3"
+                      )}
+                    />
+                    <span
+                      className={clsx(
+                        "absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap font-body text-[0.65rem] uppercase tracking-widest text-ivory transition-opacity duration-300",
+                        isActive ? "opacity-100" : "opacity-0"
+                      )}
+                    >
+                      {district.name}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </PopInGroup>
       </div>
 
       <div className="relative min-h-[22rem] overflow-hidden rounded-sm bg-charcoal-light/40 p-8">
