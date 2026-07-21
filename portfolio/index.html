@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najimuddeen El-Wakil — Product Designer &amp; Creative</title>
+<meta name="description" content="Portfolio of Najimuddeen El-Wakil, a product designer and creative working across UI/UX, brand identity, and illustration.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b0d12">
+<style>
+  /* ---- Design tokens ---- */
+  :root {
+    --bg: #0b0d12;
+    --bg-raised: #12151c;
+    --fg: #eef1f6;
+    --fg-muted: #a3acbd;
+    --accent: #6ee7c8;
+    --accent-2: #8b7cf6;
+    --border: #232733;
+    --radius: 0.75rem;
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2.5rem;
+    --space-5: 4rem;
+    --max-w: 72rem;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f8fb;
+      --bg-raised: #ffffff;
+      --fg: #14171f;
+      --fg-muted: #565f70;
+      --border: #e2e5ec;
+    }
+  }
+
+  /* ---- Reset (minimal, no framework) ---- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, figure { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { color: inherit; }
+  img, svg { display: block; max-width: 100%; }
+
+  /* ---- Skip link ---- */
+  .skip-link {
+    position: absolute;
+    left: var(--space-2);
+    top: -3rem;
+    background: var(--accent);
+    color: #05140f;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    transition: top 0.15s ease;
+    z-index: 100;
+  }
+  .skip-link:focus { top: var(--space-2); }
+
+  /* ---- Header / Nav (zero-JS disclosure, no layout shift) ---- */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    min-height: 4rem; /* reserved height: prevents CLS on backdrop-filter paint */
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+  }
+  .brand a { text-decoration: none; }
+
+  nav[aria-label="Primary"] ul {
+    display: flex;
+    gap: var(--space-3);
+  }
+  nav[aria-label="Primary"] a {
+    text-decoration: none;
+    font-size: 0.95rem;
+    color: var(--fg-muted);
+  }
+  nav[aria-label="Primary"] a:hover,
+  nav[aria-label="Primary"] a:focus-visible { color: var(--fg); }
+
+  details.nav-toggle { display: none; }
+  details.nav-toggle summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  details.nav-toggle summary::-webkit-details-marker { display: none; }
+
+  @media (max-width: 42rem) {
+    nav[aria-label="Primary"] { display: none; }
+    details.nav-toggle { display: block; }
+    details.nav-toggle[open] nav[aria-label="Primary"] {
+      display: block;
+      position: absolute;
+      inset: 4rem var(--space-3) auto;
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-2);
+    }
+    details.nav-toggle[open] nav[aria-label="Primary"] ul {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+  }
+
+  /* ---- Layout scaffolding ---- */
+  main { display: block; }
+  section {
+    max-width: var(--max-w);
+    margin-inline: auto;
+    padding: var(--space-5) var(--space-3);
+    contain: layout style;
+  }
+
+  #home { padding-top: var(--space-5); }
+
+  h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+    margin-bottom: var(--space-3);
+  }
+  .eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+  }
+
+  /* ---- Hero ---- */
+  #home h1 {
+    font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
+    line-height: 1.1;
+    max-width: 40ch;
+  }
+  #home p.lede {
+    margin-top: var(--space-2);
+    max-width: 60ch;
+    color: var(--fg-muted);
+    font-size: 1.15rem;
+  }
+  .actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-top: var(--space-3);
+  }
+  .button, .button-ghost {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius);
+    border: 1px solid transparent;
+  }
+  .button {
+    background: var(--accent);
+    color: #05140f;
+  }
+  .button-ghost {
+    border-color: var(--border);
+    color: var(--fg);
+  }
+  .button:hover, .button-ghost:hover { opacity: 0.85; }
+
+  /* ---- About / skills ---- */
+  #about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  @media (min-width: 48rem) {
+    #about { grid-template-columns: 3fr 2fr; }
+  }
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .skills li {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  /* ---- Work (asymmetric yield grid: unequal, deliberate spans) ---- */
+  #work {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-3);
+  }
+  #work > .eyebrow,
+  #work > h2 { grid-column: 1 / -1; }
+  #work article {
+    grid-column: 1 / -1;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  @media (min-width: 48rem) {
+    #work article:nth-of-type(1) { grid-column: span 4; }
+    #work article:nth-of-type(2) { grid-column: span 2; }
+    #work article:nth-of-type(3) { grid-column: 1 / -1; }
+  }
+  #work figure {
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius) - 0.2rem);
+    overflow: hidden;
+  }
+  #work svg { width: 100%; height: 100%; }
+  #work h3 { font-size: 1.25rem; }
+  #work p.desc { color: var(--fg-muted); }
+
+  /* ---- Testimonial ---- */
+  blockquote {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    border-left: 3px solid var(--accent);
+    padding-left: var(--space-3);
+  }
+  blockquote footer {
+    margin-top: var(--space-2);
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+
+  /* ---- Resume / Contact ---- */
+  #resume p, #contact p { color: var(--fg-muted); max-width: 60ch; }
+  address { font-style: normal; }
+
+  /* ---- Footer ---- */
+  footer {
+    padding: var(--space-3);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--fg-muted);
+  }
+  footer nav ul { display: flex; gap: var(--space-2); }
+  footer a { text-decoration: none; }
+  footer a:hover, footer a:focus-visible { color: var(--fg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .button, .button-ghost, nav a, footer a { transition: opacity 0.15s ease, color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header>
+  <p class="brand"><a href="#home">El-Wakil</a></p>
+
+  <details class="nav-toggle">
+    <summary>Menu</summary>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </details>
+
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section id="home" aria-labelledby="home-heading">
+    <p class="eyebrow">Product Designer &amp; Creative</p>
+    <h1 id="home-heading">Najimuddeen El-Wakil</h1>
+    <p class="lede">
+      I design useable, useful products and visual identities at the intersection of
+      art, design, and technology — across product design, UI/UX, brand identity, and illustration.
+    </p>
+    <p class="actions">
+      <a class="button" href="#work">View selected work</a>
+      <a class="button-ghost" href="#contact">Get in touch</a>
+    </p>
+  </section>
+
+  <section id="work" aria-labelledby="work-heading">
+    <p class="eyebrow">Selected Work</p>
+    <h2 id="work-heading">Core projects &amp; case studies</h2>
+
+      <article aria-labelledby="work-ux-heading">
+        <figure>
+          <svg viewBox="0 0 400 225" role="img" aria-labelledby="work-ux-svg-title" preserveAspectRatio="xMidYMid slice">
+            <title id="work-ux-svg-title">User experience design abstract composition</title>
+            <rect width="400" height="225" fill="#1a2230"/>
+            <rect x="40" y="40" width="150" height="145" rx="12" fill="#6ee7c8" opacity="0.85"/>
+            <rect x="210" y="70" width="150" height="85" rx="12" fill="#8b7cf6" opacity="0.65"/>
+          </svg>
+        </figure>
+        <h3 id="work-ux-heading">User Experience</h3>
+        <p class="desc">
+          End-to-end UI/UX design solutions — research, wireframes, and polished interfaces
+          for digital products.
+        </p>
+        <p><a class="button-ghost" href="#" aria-describedby="work-ux-heading">View case studies →</a></p>
+      </article>
+
+      <article aria-labelledby="work-brand-heading">
+        <figure>
+          <svg viewBox="0 0 400 225" role="img" aria-labelledby="work-brand-svg-title" preserveAspectRatio="xMidYMid slice">
+            <title id="work-brand-svg-title">Brand identity design abstract composition</title>
+            <rect width="400" height="225" fill="#201a30"/>
+            <circle cx="200" cy="112" r="80" fill="#8b7cf6" opacity="0.8"/>
+          </svg>
+        </figure>
+        <h3 id="work-brand-heading">Brand Identity &amp; Graphics</h3>
+        <p class="desc">
+          Logo systems, visual identity, and graphic design that give brands a
+          consistent, memorable feel.
+        </p>
+        <p><a class="button-ghost" href="#" aria-describedby="work-brand-heading">View case studies →</a></p>
+      </article>
+
+      <article aria-labelledby="work-illustration-heading">
+        <figure>
+          <svg viewBox="0 0 400 225" role="img" aria-labelledby="work-illustration-svg-title" preserveAspectRatio="xMidYMid slice">
+            <title id="work-illustration-svg-title">Illustration abstract composition</title>
+            <rect width="400" height="225" fill="#1a2a24"/>
+            <polygon points="200,45 320,180 80,180" fill="#6ee7c8" opacity="0.85"/>
+          </svg>
+        </figure>
+        <h3 id="work-illustration-heading">Illustration</h3>
+        <p class="desc">
+          Custom illustration work spanning editorial, product, and brand storytelling.
+        </p>
+        <p><a class="button-ghost" href="#" aria-describedby="work-illustration-heading">View case studies →</a></p>
+      </article>
+  </section>
+
+  <section id="about" aria-labelledby="about-heading">
+    <article>
+      <p class="eyebrow">About</p>
+      <h2 id="about-heading">Designing with intent</h2>
+      <p>
+        I'm a creative designer with a passion for creating useable, useful products and visual
+        identities at the intersection of art, design, and technology. I make products and brands
+        look and feel their best, and I care about collaboration and mutual success within teams.
+      </p>
+      <p>
+        Beyond client work, I produce educational tutorials on graphics and UI/UX design,
+        sharing process and craft with a wider design community.
+      </p>
+
+      <blockquote>
+        <p>
+          &ldquo;His work ethic, problem-solving skills, and innovative approach set him apart, and
+          I am confident he will bring the same level of dedication and success to any opportunity
+          he pursues.&rdquo;
+        </p>
+        <footer>Samson Ayodeji, President, La Chariz Group</footer>
+      </blockquote>
+    </article>
+
+    <article aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Core competencies</h2>
+      <ul class="skills">
+        <li>Product Design</li>
+        <li>User Interface Design</li>
+        <li>User Experience Design</li>
+        <li>Brand Identity Design</li>
+        <li>Graphic Design</li>
+        <li>Illustration</li>
+      </ul>
+    </article>
+  </section>
+
+  <section id="resume" aria-labelledby="resume-heading">
+    <p class="eyebrow">Resume</p>
+    <h2 id="resume-heading">Experience &amp; background</h2>
+    <p>Download my resume for full details on experience, tools, and education.</p>
+    <p><a class="button" href="#" download>Download resume (PDF)</a></p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-heading">Let's work together</h2>
+    <p>Open to product design, brand identity, and illustration opportunities.</p>
+    <address>
+      <a class="button" href="mailto:najimuddeenelwakil@gmail.com">najimuddeenelwakil@gmail.com</a>
+    </address>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; <span id="year">2026</span> Najimuddeen El-Wakil. All rights reserved.</p>
+  <nav aria-label="Social">
+    <ul>
+      <li><a href="mailto:najimuddeenelwakil@gmail.com">Email</a></li>
+      <li><a href="#home">Back to top</a></li>
+    </ul>
+  </nav>
+</footer>
+
+</body>
+</html>
